@@ -42,13 +42,6 @@
     <NuGetAudit>false</NuGetAudit>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
   </PropertyGroup>
-
-  <ItemGroup Condition="'$(Configuration)'=='Debug' and '$(MSBuildProjectName.EndsWith(`.Tests`))' != 'true' and '$(MSBuildProjectName.EndsWith(`.Benchmarks`))' != 'true'">
-    <PackageReference Include="Meziantou.Analyzer">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
   
   <!-- Fody -->
   <!-- <PropertyGroup Condition="'$(MSBuildProjectName.EndsWith(`Services`))' == 'true'">

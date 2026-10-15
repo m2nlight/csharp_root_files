@@ -11,7 +11,11 @@
     <!-- <PackageVersion Include="System.Drawing.Common" Version="8.*" /> -->
 
     <!-- Analyzers should be updated -->
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.*" />
+    <GlobalPackageReference  Include="Meziantou.Analyzer" Version="3.*" Condition="'$(Configuration)'=='Debug'">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </GlobalPackageReference>
+
     <PackageVersion Include="xunit.analyzers" Version="2.*" />
 
     <!-- Fody version requires latest -->
