@@ -1,8 +1,7 @@
-**/*.*proj
-**/*.sln*
-**/*.props
-**/*.xml
-**/*.xaml
-**/*.axaml
-**/*.config
-**/*.manifest
+*.*ml
+*.*proj
+*.slnx
+*.props
+*.targets
+*.manifest
+*.[Cc]onfig
