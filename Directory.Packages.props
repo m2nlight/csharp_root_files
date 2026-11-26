@@ -16,8 +16,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </GlobalPackageReference>
 
-    <PackageVersion Include="xunit.analyzers" Version="2.*" />
-
     <!-- Fody version requires latest -->
     <!-- <PackageVersion Include="Fody" Version="6.9.3" />
     <PackageVersion Include="ConfigureAwait.Fody" Version="3.4.1" /> -->
