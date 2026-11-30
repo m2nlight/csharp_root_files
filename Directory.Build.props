@@ -13,20 +13,20 @@
     <Version Condition="'$(VersionBuild)'!=''">$(Version)+$(VersionBuild)</Version>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <!-- dotnet run -p FeatureFlags=#SomeConstant#OtherConstant -->
-    <DefineConstants>$(DefineConstants);$(FeatureFlags.Replace("#",";"))</DefineConstants>
-
-    <!-- DEBUG DefineConstants: SomeConstant, OtherConstant -->
-    <!-- <DefineConstants>$(DefineConstants);SomeConstant;OtherConstant</DefineConstants> -->
-  </PropertyGroup>
-
   <PropertyGroup Condition="'$(MSBuildProjectName.EndsWith(`.Tests`))' != 'true' and '$(MSBuildProjectName.EndsWith(`.Benchmarks`))' != 'true'">
     <Product>Product Name</Product>
     <Authors>Your Name</Authors>
     <Copyright>Copyright © YourName 2026</Copyright>
     <!-- <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath> -->
     <!-- <OutputPath>$(SolutionDir)Bin\$(Configuration)</OutputPath> -->
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- dotnet run -p FeatureFlags=#SomeConstant#OtherConstant -->
+    <DefineConstants>$(DefineConstants);$(FeatureFlags.Replace("#",";"))</DefineConstants>
+
+    <!-- DEBUG DefineConstants: SomeConstant, OtherConstant -->
+    <!-- <DefineConstants>$(DefineConstants);SomeConstant;OtherConstant</DefineConstants> -->
   </PropertyGroup>
 
   <PropertyGroup>
@@ -42,7 +42,13 @@
     <NuGetAudit>false</NuGetAudit>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
   </PropertyGroup>
-  
+
+  <!-- If target maybe net11.0 or net11.0-windows or others, follow should write each csproj file, not here -->
+  <!-- <PropertyGroup Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">
+    <TargetFrameworks>$(TargetFrameworks);net11.0</TargetFrameworks>
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup> -->
+
   <!-- Fody -->
   <!-- <PropertyGroup Condition="'$(MSBuildProjectName.EndsWith(`Services`))' == 'true'">
     <WeaverConfiguration>
